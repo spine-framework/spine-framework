@@ -60,6 +60,7 @@
 [[headers]]
   for = "/*"
   [headers.values]
+    X-Powered-By = "Spine Framework"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"

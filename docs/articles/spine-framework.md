@@ -1,8 +1,8 @@
 ---
 title: "Stop Rebuilding the Foundation"
 kind: narrative
-verified_against: 90c7e6d
-verified_on: 2026-11-24
+verified_against: fd607ca
+verified_on: 2026-11-29
 source_files:
   - package.json
   - .framework/mcp/index.ts

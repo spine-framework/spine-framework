@@ -1,8 +1,8 @@
 ---
 title: "Documentation"
 kind: index
-verified_against: 5a62e77
-verified_on: 2026-11-26
+verified_against: b333ee1
+verified_on: 2026-11-29
 source_files:
   - .framework/src/instructions/
   - docs/archive/0.7.0/docs-skills-realignment.md

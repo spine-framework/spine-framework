@@ -2,8 +2,8 @@
 title: kb
 audience: both
 kind: reference
-verified_against: ab73809
-verified_on: 2026-11-24
+verified_against: 4417ddb
+verified_on: 2026-11-29
 source_files:
   - .framework/functions/kb.ts
   - .framework/functions/_shared/kb.ts

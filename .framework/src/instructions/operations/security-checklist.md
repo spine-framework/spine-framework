@@ -2,8 +2,8 @@
 title: Security Checklist
 audience: both
 kind: guide
-verified_against: eb8a2fe
-verified_on: 2026-11-26
+verified_against: 4417ddb
+verified_on: 2026-11-29
 source_files:
   - .framework/functions/api-keys.ts
   - .framework/functions/_shared/hash-api-key.ts

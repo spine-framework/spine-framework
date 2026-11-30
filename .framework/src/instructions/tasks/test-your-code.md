@@ -4,8 +4,8 @@ audience: developers, agents
 kind: task
 skills:
   - spine-test
-verified_against: ab73809
-verified_on: 2026-11-24
+verified_against: fd607ca
+verified_on: 2026-11-29
 source_files:
   - vitest.config.ts
   - .framework/tests/setup.ts

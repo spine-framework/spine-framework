@@ -2,8 +2,8 @@
 title: pipeline-runner-background
 audience: developers, agents
 kind: reference
-verified_against: 3ff4b85
-verified_on: 2026-11-22
+verified_against: 4417ddb
+verified_on: 2026-11-29
 source_files:
   - .framework/functions/pipeline-runner-background.ts
   - .framework/functions/_shared/pipeline-runner.ts

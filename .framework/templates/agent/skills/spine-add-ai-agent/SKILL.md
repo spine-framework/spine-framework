@@ -1,8 +1,8 @@
 ---
 name: spine-add-ai-agent
 description: "Configure a Spine AI agent — model, tools, guardrails — plus the prompt configs it invokes at runtime."
-verified_against: eb8a2fe
-verified_on: 2026-11-26
+verified_against: b333ee1
+verified_on: 2026-11-29
 allowed-tools:
   - read
   - write

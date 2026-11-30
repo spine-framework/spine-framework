@@ -503,6 +503,7 @@ export function createPublicHandler(handler: HandlerFunction) {
 export function json(data: any, status: number = 200, requestId?: string, trace?: TraceContext) {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
+    'X-Powered-By': 'Spine Framework',
     // Same-origin SPA calls never read this header; it only governs
     // cross-origin API access. SITE_URL (custom domain) → URL (Netlify
     // auto-set site URL) → '*' fallback keeps local dev working when

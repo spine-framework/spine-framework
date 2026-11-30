@@ -1,8 +1,8 @@
 ---
 name: spine-architect
 description: "Orient on the Spine Way before building or changing anything in a Spine project; evaluate proposals and advise core-vs-custom placement."
-verified_against: eb8a2fe
-verified_on: 2026-11-26
+verified_against: b333ee1
+verified_on: 2026-11-29
 allowed-tools:
   - read
   - find_file_by_name

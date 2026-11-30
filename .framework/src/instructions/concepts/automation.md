@@ -2,8 +2,8 @@
 title: "Automation: pipelines, triggers, and timers"
 audience: developers, agents
 kind: concept
-verified_against: ab73809
-verified_on: 2026-11-24
+verified_against: 4417ddb
+verified_on: 2026-11-29
 source_files:
   - .framework/functions/pipelines.ts
   - .framework/functions/pipeline-executions.ts

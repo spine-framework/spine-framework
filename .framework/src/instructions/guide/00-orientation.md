@@ -2,8 +2,8 @@
 title: Orientation — what Spine Framework is
 audience: developers, agents
 kind: guide
-verified_against: 3d78d8d
-verified_on: 2026-11-24
+verified_against: fd607ca
+verified_on: 2026-11-29
 source_files:
   - package.json
   - netlify.toml

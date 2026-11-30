@@ -1,7 +1,7 @@
 {
-  "version": "0.10.4",
-  "commit": "c94462cb695f359c133ba58823bc8bb680a5f58b",
-  "generated": "2026-11-26",
+  "version": "0.10.5",
+  "commit": "c276b4fc2195ac9e33b0f3725e3313214a5738a7",
+  "generated": "2026-11-30",
   "files": [
     {
       "path": ".framework/src/instructions/accounts.md",
@@ -46,7 +46,7 @@
     {
       "path": ".framework/src/instructions/concepts/automation.md",
       "class": "living:shipped-book",
-      "verified_against": "ab73809"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/src/instructions/concepts/concurrency-and-idempotency.md",
@@ -56,12 +56,12 @@
     {
       "path": ".framework/src/instructions/concepts/core-vs-custom.md",
       "class": "living:shipped-book",
-      "verified_against": "eb8a2fe"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/src/instructions/concepts/decision-records.md",
       "class": "living:shipped-book",
-      "verified_against": "eb8a2fe"
+      "verified_against": "205333a"
     },
     {
       "path": ".framework/src/instructions/concepts/design-schema.md",
@@ -106,7 +106,7 @@
     {
       "path": ".framework/src/instructions/concepts/team-conventions.md",
       "class": "living:shipped-book",
-      "verified_against": "eb8a2fe"
+      "verified_against": "60d500f"
     },
     {
       "path": ".framework/src/instructions/concepts/tenancy.md",
@@ -121,22 +121,22 @@
     {
       "path": ".framework/src/instructions/guide/00-orientation.md",
       "class": "living:shipped-book",
-      "verified_against": "3d78d8d"
+      "verified_against": "fd607ca"
     },
     {
       "path": ".framework/src/instructions/guide/01-install-and-first-run.md",
       "class": "living:shipped-book",
-      "verified_against": "eb8a2fe"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/src/instructions/guide/02-project-map.md",
       "class": "living:shipped-book",
-      "verified_against": "eb8a2fe"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/src/instructions/guide/03-domain-model.md",
       "class": "living:shipped-book",
-      "verified_against": "ab73809"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/src/instructions/guide/04-first-app.md",
@@ -151,7 +151,7 @@
     {
       "path": ".framework/src/instructions/guide/06-join-an-existing-project.md",
       "class": "living:shipped-book",
-      "verified_against": "eb8a2fe"
+      "verified_against": "205333a"
     },
     {
       "path": ".framework/src/instructions/integrations.md",
@@ -191,7 +191,7 @@
     {
       "path": ".framework/src/instructions/operations/deployment.md",
       "class": "living:shipped-book",
-      "verified_against": "ab73809"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/src/instructions/operations/migrations.md",
@@ -206,7 +206,7 @@
     {
       "path": ".framework/src/instructions/operations/security-checklist.md",
       "class": "living:shipped-book",
-      "verified_against": "eb8a2fe"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/src/instructions/operations/troubleshooting.md",
@@ -216,12 +216,12 @@
     {
       "path": ".framework/src/instructions/operations/upgrade.md",
       "class": "living:shipped-book",
-      "verified_against": "eb8a2fe"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/src/instructions/operations/versioning.md",
       "class": "living:shipped-book",
-      "verified_against": "eb8a2fe"
+      "verified_against": "fd607ca"
     },
     {
       "path": ".framework/src/instructions/people.md",
@@ -401,7 +401,7 @@
     {
       "path": ".framework/src/instructions/reference/functions/kb.md",
       "class": "living:shipped-book",
-      "verified_against": "ab73809"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/src/instructions/reference/functions/logs.md",
@@ -421,7 +421,7 @@
     {
       "path": ".framework/src/instructions/reference/functions/pipeline-runner-background.md",
       "class": "living:shipped-book",
-      "verified_against": "3ff4b85"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/src/instructions/reference/functions/pipelines.md",
@@ -446,7 +446,7 @@
     {
       "path": ".framework/src/instructions/reference/functions/system-cron.md",
       "class": "living:shipped-book",
-      "verified_against": "5f7c326"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/src/instructions/reference/functions/system.md",
@@ -466,7 +466,7 @@
     {
       "path": ".framework/src/instructions/reference/functions/trigger-scheduler.md",
       "class": "living:shipped-book",
-      "verified_against": "ab73809"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/src/instructions/reference/functions/triggers.md",
@@ -566,7 +566,7 @@
     {
       "path": ".framework/src/instructions/tasks/declare-your-environments.md",
       "class": "living:shipped-book",
-      "verified_against": "eb8a2fe"
+      "verified_against": "59ac8b5"
     },
     {
       "path": ".framework/src/instructions/tasks/document-your-app.md",
@@ -606,12 +606,12 @@
     {
       "path": ".framework/src/instructions/tasks/test-your-code.md",
       "class": "living:shipped-book",
-      "verified_against": "ab73809"
+      "verified_against": "fd607ca"
     },
     {
       "path": ".framework/src/instructions/tasks/upgrade-many-projects.md",
       "class": "living:shipped-book",
-      "verified_against": "eb8a2fe"
+      "verified_against": "60d500f"
     },
     {
       "path": ".framework/src/instructions/tasks/write-a-function.md",
@@ -626,7 +626,7 @@
     {
       "path": ".framework/src/instructions/tasks/write-a-smoke-test.md",
       "class": "living:shipped-book",
-      "verified_against": "e140eef"
+      "verified_against": "60d500f"
     },
     {
       "path": ".framework/src/instructions/testing.md",
@@ -656,12 +656,12 @@
     {
       "path": ".framework/templates/agent/skills/spine-add-ai-agent/SKILL.md",
       "class": "living:shipped-template",
-      "verified_against": "eb8a2fe"
+      "verified_against": "b333ee1"
     },
     {
       "path": ".framework/templates/agent/skills/spine-add-automation/SKILL.md",
       "class": "living:shipped-template",
-      "verified_against": "ab73809"
+      "verified_against": "b333ee1"
     },
     {
       "path": ".framework/templates/agent/skills/spine-add-integration/SKILL.md",
@@ -671,12 +671,12 @@
     {
       "path": ".framework/templates/agent/skills/spine-architect/SKILL.md",
       "class": "living:shipped-template",
-      "verified_against": "eb8a2fe"
+      "verified_against": "b333ee1"
     },
     {
       "path": ".framework/templates/agent/skills/spine-decision-capture/SKILL.md",
       "class": "living:shipped-template",
-      "verified_against": "eb8a2fe"
+      "verified_against": "4417ddb"
     },
     {
       "path": ".framework/templates/agent/skills/spine-docs-sync/SKILL.md",
@@ -691,7 +691,7 @@
     {
       "path": ".framework/templates/agent/skills/spine-install/SKILL.md",
       "class": "living:shipped-template",
-      "verified_against": "eb8a2fe"
+      "verified_against": "205333a"
     },
     {
       "path": ".framework/templates/agent/skills/spine-migration/SKILL.md",
@@ -731,7 +731,7 @@
     {
       "path": ".framework/templates/agent/skills/spine-ship/SKILL.md",
       "class": "living:shipped-template",
-      "verified_against": "eb49fb4"
+      "verified_against": "b333ee1"
     },
     {
       "path": ".framework/templates/agent/skills/spine-test/SKILL.md",
@@ -741,12 +741,12 @@
     {
       "path": ".framework/templates/agent/skills/spine-troubleshoot/SKILL.md",
       "class": "living:shipped-template",
-      "verified_against": "eb8a2fe"
+      "verified_against": "205333a"
     },
     {
       "path": ".framework/templates/agent/skills/spine-upgrade/SKILL.md",
       "class": "living:shipped-template",
-      "verified_against": "eb8a2fe"
+      "verified_against": "205333a"
     },
     {
       "path": "custom/apps/answer-once/agent/instructions/entities/knowledge.md",

@@ -2,8 +2,8 @@
 title: Install and first run
 audience: developers, agents
 kind: guide
-verified_against: eb8a2fe
-verified_on: 2026-11-26
+verified_against: 4417ddb
+verified_on: 2026-11-29
 source_files:
   - .framework/cli/commands/init.ts
   - .framework/cli/lib/project-files.ts

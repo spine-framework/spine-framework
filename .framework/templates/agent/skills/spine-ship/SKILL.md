@@ -1,8 +1,8 @@
 ---
 name: spine-ship
 description: "Ship a green commit up the project's ## Environments ladder in AGENTS.md — pre-flight checks, per-rung gate/migrate/promote/post-landing — stopping GREEN or RED at the hand-off rung."
-verified_against: eb49fb4
-verified_on: 2026-11-24
+verified_against: b333ee1
+verified_on: 2026-11-29
 allowed-tools:
   - read
   - exec

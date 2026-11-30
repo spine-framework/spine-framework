@@ -1,8 +1,8 @@
 ---
 name: spine-troubleshoot
 description: "Debug a Spine issue — use deliveries, executions, logs, doctor, and the integrity manifest to isolate framework vs app faults."
-verified_against: eb8a2fe
-verified_on: 2026-11-26
+verified_against: 205333a
+verified_on: 2026-11-29
 allowed-tools:
   - read
   - exec

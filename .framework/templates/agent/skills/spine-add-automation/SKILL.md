@@ -1,8 +1,8 @@
 ---
 name: spine-add-automation
 description: "Add Spine automation — a pipeline with stages, wired to a trigger (event), timer (schedule), or webhook."
-verified_against: ab73809
-verified_on: 2026-11-24
+verified_against: b333ee1
+verified_on: 2026-11-29
 allowed-tools:
   - read
   - write

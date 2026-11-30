@@ -2,8 +2,8 @@
 title: system-cron
 audience: developers, agents
 kind: reference
-verified_against: 5f7c326
-verified_on: 2026-11-24
+verified_against: 4417ddb
+verified_on: 2026-11-29
 source_files:
   - .framework/functions/system-cron.ts
   - .framework/functions/trigger-scheduler.ts

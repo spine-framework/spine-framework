@@ -2,8 +2,8 @@
 title: Team conventions
 audience: developers, agents
 kind: concept
-verified_against: eb8a2fe
-verified_on: 2026-11-26
+verified_against: 60d500f
+verified_on: 2026-11-29
 source_files:
   - .framework/cli/lib/project-files.ts
   - .framework/templates/agent/AGENTS.md
