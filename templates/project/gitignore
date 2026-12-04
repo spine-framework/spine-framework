@@ -1,0 +1,65 @@
+node_modules
+dist
+.assembled/
+.functions-assemble-tmp/
+.frontend-assemble-tmp/
+.netlify
+.env
+.env.example
+.env.local
+.env.production
+.env.test
+*.log
+.DS_Store
+*.tsbuildinfo
+.vite
+config/vite.config.d.ts
+.vscode/
+.windsurf/
+.tsserver-logs/
+test-*.js
+test-*.html
+test-*.tsx
+query-*.ts
+get-tiptap-docs.js
+deno.lock
+model-guide.md
+
+# Quarantined legacy files
+_quarantine/
+
+# Local env files with secrets — never commit
+.xenv
+.xenv.test
+**/.xenv
+**/.xenv.test
+
+# Local scratch / one-off artifacts — never commit
+*.tgz
+__pycache__/
+*.tmp.mjs
+*.tmp.mts
+
+# update-app guard runtime state (pristine-package cache, pre-update backups)
+.spine/cache/
+.spine/backups/
+.tmp-*.mts
+test_*.mjs
+mobile-screenshot/
+Screen Shot *.png
+
+
+# Stage 2 db-fixtures scratch (docker supabase stack, baseline archives)
+.fixtures/
+docs-manifest.json
+
+# Local stray copy of the app asset (source of truth: custom/apps/answer-once/public/) — untracked twice already
+public/spine-logo-lockup.svg
+
+# Internal-only editorial / planning artifacts — never commit
+docs/articles/blog/
+docs/plans/build-prompts/
+docs/plans/editorial-roadmap-agentic-journeys.md
+docs/plans/engineering-journal*
+docs/plans/information-trust-journey-articles.md
+docs/plans/skills-journey-articles.md
