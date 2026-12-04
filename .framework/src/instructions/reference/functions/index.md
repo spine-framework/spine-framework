@@ -2,8 +2,8 @@
 title: Functions index
 audience: both
 kind: index
-verified_against: eb8a2fe
-verified_on: 2026-11-26
+verified_against: 187b598a
+verified_on: 2026-12-03
 source_files:
   - .framework/functions/
   - .framework/public/_redirects

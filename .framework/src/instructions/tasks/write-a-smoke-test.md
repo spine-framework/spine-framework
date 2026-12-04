@@ -4,8 +4,8 @@ audience: developers, agents
 kind: task
 skills:
   - spine-ship
-verified_against: 60d500f
-verified_on: 2026-11-29
+verified_against: 53e337d
+verified_on: 2026-12-03
 source_files:
   - .framework/functions/system.ts
   - .framework/src/instructions/tasks/declare-your-environments.md

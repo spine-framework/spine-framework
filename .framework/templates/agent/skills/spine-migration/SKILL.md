@@ -1,8 +1,8 @@
 ---
 name: spine-migration
 description: "Write a Spine database migration — ordered naming, idempotent SQL, ledger-aware, and safe for upgrade."
-verified_against: ba57738
-verified_on: 2026-11-23
+verified_against: 16caea8e
+verified_on: 2026-12-03
 allowed-tools:
   - read
   - write

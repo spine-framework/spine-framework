@@ -1,8 +1,8 @@
 ---
 title: "Why Answer Once exists"
 kind: narrative
-verified_against: e140eef
-verified_on: 2026-11-24
+verified_against: 53e337d
+verified_on: 2026-12-03
 source_files:
   - docs/articles/spine-framework.md
 ---

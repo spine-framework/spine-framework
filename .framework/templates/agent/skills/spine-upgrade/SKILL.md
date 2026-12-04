@@ -1,8 +1,8 @@
 ---
 name: spine-upgrade
 description: "Explain and run spine-framework upgrade — what it rewrites, what it preserves, and the dry-run/force flags."
-verified_against: 205333a
-verified_on: 2026-11-29
+verified_against: 16caea8e
+verified_on: 2026-12-03
 allowed-tools:
   - read
   - exec

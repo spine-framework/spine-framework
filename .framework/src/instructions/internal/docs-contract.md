@@ -2,8 +2,8 @@
 title: "Docs contract — how the instruction book is written, tested, and kept true"
 audience: developers, agents
 kind: reference
-verified_against: 3d78d8d
-verified_on: 2026-11-24
+verified_against: 4a684a75
+verified_on: 2026-12-03
 source_files:
   - scripts/docs-lint.mts
   - scripts/docs-release-check.mts

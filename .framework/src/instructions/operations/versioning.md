@@ -2,8 +2,8 @@
 title: Versioning and compatibility
 audience: developers, agents
 kind: reference
-verified_against: fd607ca
-verified_on: 2026-11-29
+verified_against: 187b598a
+verified_on: 2026-12-03
 source_files:
   - package.json
   - .framework/cli/commands/upgrade.ts

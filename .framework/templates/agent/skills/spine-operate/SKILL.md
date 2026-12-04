@@ -1,8 +1,8 @@
 ---
 name: spine-operate
 description: "Operate a deployed Spine project — health checks (doctor, system health, executions, deliveries, logs), access-hygiene audit (roles, invites, API-key scopes), key rotation, and escalation to spine-troubleshoot / doctor --ticket."
-verified_against: eb8a2fe
-verified_on: 2026-11-26
+verified_against: d3dd0efc
+verified_on: 2026-12-03
 allowed-tools:
   - read
   - exec

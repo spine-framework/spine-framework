@@ -2,8 +2,8 @@
 title: Onboard client staff
 audience: developers, agents
 kind: task
-verified_against: eb49fb4
-verified_on: 2026-11-24
+verified_against: d3dd0efc
+verified_on: 2026-12-03
 source_files:
   - .framework/functions/invites.ts
   - .framework/src/instructions/invites.md

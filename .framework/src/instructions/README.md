@@ -2,8 +2,8 @@
 title: Spine Instruction Book
 audience: developers, agents
 kind: index
-verified_against: eb8a2fe
-verified_on: 2026-11-26
+verified_against: d3dd0efc
+verified_on: 2026-12-03
 source_files:
   - .framework/src/instructions/accounts.md
   - .framework/src/instructions/ai-agents.md

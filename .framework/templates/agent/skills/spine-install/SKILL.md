@@ -20,7 +20,7 @@ depends_on:
     - "npx spine-framework doctor"
     - "npx spine-framework init"
     - "npx spine-framework migrate"
-verified_against: 205333a
+verified_against: d3dd0efc
 ---
 
 You install Spine into an empty directory and bring it to a working,

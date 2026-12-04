@@ -135,7 +135,11 @@ async function fetchUserContext(maxRetries = 2): Promise<User | null> {
 export function AuthProvider({ children }: AuthProviderProps) {
   const storedUser = readStoredUser()
   const [user, setUser] = useState<User | null>(storedUser)
-  const [isLoading, setIsLoading] = useState(true)
+  // Optimistic render: if a valid stored user exists (within 24 h TTL) render
+  // immediately and revalidate the session in the background. Only block on
+  // isLoading when there is no stored user at all — the first-ever visit or
+  // after logout — where there is nothing to show yet.
+  const [isLoading, setIsLoading] = useState(!storedUser)
   const isLoggingInRef = useRef(false)
   const userRef = useRef<User | null>(storedUser)
 

@@ -115,12 +115,12 @@ export default function TestingDashboard() {
 
   const { data: statsData, loading: statsLoading, execute: refreshStats } = useApi(
     () => apiFetch('/.netlify/functions/tests?action=stats').then(r => r.json()),
-    { immediate: true }
+    { immediate: true, key: ['testing', 'stats'] }
   )
 
   const { data: runsData, loading: runsLoading, execute: refreshRuns } = useApi(
     () => apiFetch('/.netlify/functions/tests?action=list&limit=20').then(r => r.json()),
-    { immediate: true }
+    { immediate: true, key: ['testing', 'runs'] }
   )
 
   const loading = statsLoading || runsLoading

@@ -2,8 +2,8 @@
 title: auth
 audience: both
 kind: reference
-verified_against: 3ff4b85
-verified_on: 2026-11-16
+verified_against: 187b598a
+verified_on: 2026-12-03
 source_files:
   - .framework/functions/auth.ts
   - .framework/functions/_shared/middleware.ts
@@ -72,9 +72,13 @@ principal. `?method=HEALTH` selects the health check.
 - `roles` is a single-element array of the person's role slug.
 - `permissions` is `['read', 'write', 'admin', 'system']` for
   `system_admin`, else the role row's `permissions` array (possibly `[]`).
-- `accessible_accounts` comes from the `get_accessible_accounts` RPC,
-  raced against a 5-second timeout; on failure or timeout it degrades to
-  `[]` rather than erroring.
+- `accessible_accounts` is populated only for `system_admin` principals:
+  `get_accessible_accounts` traverses the full account hierarchy, so for
+  them it returns every account. Regular members' RPC result would be
+  exactly their own account — already known from the `people` join — so
+  the call is skipped and `accessible_accounts` stays `[]` (dfd5531).
+  When the RPC does run it is raced against a 5-second timeout; on
+  failure or timeout it degrades to `[]` rather than erroring.
 
 ## Side effects
 
@@ -94,6 +98,8 @@ None — read-only (the middleware still emits request spans/logs).
   checks — server-side endpoints re-evaluate roles from the principal.
 - The 5-second `get_accessible_accounts` timeout means a slow hierarchy
   query yields `accessible_accounts: []`, not an error; clients should not
-  treat an empty list as proof of a single-account deployment.
+  treat an empty list as proof of a single-account deployment — and for
+  non-`system_admin` principals `[]` is the normal, expected value since
+  the RPC is skipped entirely.
 - Role/account changes can lag up to ~60 seconds because human principals
   are cached per warm function instance.

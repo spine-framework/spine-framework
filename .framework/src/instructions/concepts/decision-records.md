@@ -4,8 +4,8 @@ audience: developers, agents
 kind: concept
 skills:
   - spine-decision-capture
-verified_against: 205333a
-verified_on: 2026-11-29
+verified_against: 187b598a
+verified_on: 2026-12-03
 source_files:
   - .framework/decisions/
   - .framework/cli/lib/decision-records.ts

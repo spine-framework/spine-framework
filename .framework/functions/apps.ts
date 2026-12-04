@@ -399,7 +399,32 @@ const authedHandler = createHandler(async (ctx, body) => {
 // action=public must bypass the createHandler auth wall — dispatch on the
 // raw event first. Internal invokes ({requestId, principal}, no query
 // params) fall through to authedHandler's pass-through unchanged.
-export const handler = async (event: any, context: any) =>
-  event?.queryStringParameters?.action === 'public'
-    ? listPublic(event, context)
-    : authedHandler(event, context)
+//
+// Cache-Control on action=public: the response is anonymous and identical
+// for all callers — public app list changes only when an admin edits app
+// config. s-maxage=300 lets Netlify's CDN edge cache it for 5 minutes
+// (eliminates cold starts for repeat visitors); stale-while-revalidate=3600
+// lets the CDN serve the last cached copy while revalidating in background.
+export const handler = async (event: any, context: any) => {
+  if (event?.queryStringParameters?.action === 'public') {
+    const response = await listPublic(event, context)
+    if (response?.statusCode === 200) {
+      response.headers['Cache-Control'] = 'public, s-maxage=300, stale-while-revalidate=3600'
+    }
+    return response
+  }
+  const response = await authedHandler(event, context)
+  // Cache-Control on the authenticated app list (action=list or bare GET):
+  // the response is per-user — `private` confines caching to the caller's
+  // browser (never the shared CDN), max-age=60 covers rapid in-session
+  // navigation. Queries resolving to get/schema/available are excluded.
+  const q = event?.queryStringParameters || {}
+  if (
+    response?.statusCode === 200 &&
+    (event?.httpMethod || 'GET') === 'GET' &&
+    !q.id && !q.slug && (!q.action || q.action === 'list')
+  ) {
+    response.headers['Cache-Control'] = 'private, max-age=60, stale-while-revalidate=300'
+  }
+  return response
+}

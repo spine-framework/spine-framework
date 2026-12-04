@@ -73,9 +73,13 @@ export const context = createHandler(async (ctx, _body) => {
   const account = Array.isArray(personData.account) ? personData.account[0] : personData.account
   const role = Array.isArray(personData.role) ? personData.role[0] : personData.role
 
-  
+  // get_accessible_accounts traverses the full account hierarchy — it is only
+  // meaningful for system admins (who can see all accounts) and for roles that
+  // actually manage child accounts. For regular members the RPC returns exactly
+  // their own account, which we already have from the people join. Skipping the
+  // RPC for non-admins removes a 0–5 s DB round-trip from every login.
   let accessibleAccounts: any[] = []
-  if (personData.id) {
+  if (personData.id && role?.slug === 'system_admin') {
     try {
       // get_accessible_accounts resolves the person's own account plus all
       // descendants via account_paths (all accounts for system_admin).
@@ -107,6 +111,10 @@ export const context = createHandler(async (ctx, _body) => {
     }
 
     console.log('Backend: Found', accessibleAccounts.length, 'accessible accounts')
+  } else if (personData.account_id) {
+    // For non-admin users, return only their own account (already fetched above).
+    const ownAccount = Array.isArray(personData.account) ? personData.account[0] : personData.account
+    if (ownAccount) accessibleAccounts = [ownAccount]
   }
 
   

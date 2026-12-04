@@ -2,8 +2,8 @@
 title: Choosing a tenancy model
 audience: developers, agents
 kind: concept
-verified_against: eb49fb4
-verified_on: 2026-11-24
+verified_against: d3dd0efc
+verified_on: 2026-12-03
 source_files:
   - .framework/src/instructions/concepts/scope-and-accounts.md
   - .framework/src/instructions/accounts.md

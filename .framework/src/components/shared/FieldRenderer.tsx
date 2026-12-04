@@ -1,20 +1,16 @@
 
-import React, { useEffect, useState } from 'react'
-import DOMPurify from 'dompurify'
-import { marked } from 'marked'
+import React, { Suspense, lazy, useEffect, useState } from 'react'
 import { FieldDefinition } from '../../types/types'
-import { RichTextEditor } from '../ui/RichTextEditor'
 import { uploadAttachment, resolveAttachmentUrl } from '../../lib/attachments'
 
+// Lazy: TipTap + lowlight + highlight.js are heavy (~600 KB). Only needed
+// when a user edits a rich_text field — not on the login path or any
+// read-only view.
+const RichTextEditor = lazy(() => import('../ui/RichTextEditor').then(m => ({ default: m.RichTextEditor })))
 
-
-function toSafeHtml(raw: string | undefined): string {
-  const source = (raw ?? '').trim()
-  if (!source) return '<p class="text-slate-400 italic">—</p>'
-  const likelyHtml = /<\/?(?:h[1-6]|p|div|ul|ol|li|pre|code|br|span|strong|em|a|table|tr|td|th|thead|tbody|blockquote)\b/i.test(source)
-  const html = likelyHtml ? source : (marked.parse(source, { async: false }) as string)
-  return DOMPurify.sanitize(html)
-}
+// Lazy: marked + DOMPurify (~190 KB). Only needed for the rich_text read
+// view — plain field types never sanitize.
+const SafeHtml = lazy(() => import('./SafeHtml').then(m => ({ default: m.SafeHtml })))
 
 
 
@@ -121,20 +117,21 @@ export function FieldRenderer({ field, value, onChange, readonly = false, error,
 
       case 'rich_text':
         return readonly ? (
-          <div
-            className={`prose prose-sm dark:prose-invert max-w-none ${error ? 'border-red-500' : ''}`}
-            // Sanitize before injecting: `value` may be rich-text HTML or legacy
-            // markdown stored in records, and must never execute scripts/handlers
-            // for readers (stored-XSS defense).
-            dangerouslySetInnerHTML={{ __html: toSafeHtml(value) }}
-          />
+          <Suspense fallback={<div className="animate-pulse bg-slate-100 rounded h-16" />}>
+            <SafeHtml
+              value={value}
+              className={`prose prose-sm dark:prose-invert max-w-none ${error ? 'border-red-500' : ''}`}
+            />
+          </Suspense>
         ) : (
-          <RichTextEditor
-            value={value || ''}
-            onChange={onChange}
-            placeholder={field.placeholder}
-            minHeight="200px"
-          />
+          <Suspense fallback={<div className="animate-pulse bg-slate-100 rounded h-32" />}>
+            <RichTextEditor
+              value={value || ''}
+              onChange={onChange}
+              placeholder={field.placeholder}
+              minHeight="200px"
+            />
+          </Suspense>
         )
 
       case 'textarea':

@@ -1,7 +1,8 @@
 
 import React from 'react'
 import { Button } from '../ui/button'
-import * as Icons from 'lucide-react'
+import { Pencil, Trash2 } from 'lucide-react'
+import { DynamicLucideIcon } from './DynamicLucideIcon'
 
 interface DataDetailHeaderProps {
   entity: string
@@ -29,13 +30,11 @@ export function DataDetailHeader({
   saving,
   deleting
 }: DataDetailHeaderProps) {
-  const IconComponent = (Icons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[icon] || Icons.Box
-  
   return (
     <div className="flex justify-between items-start">
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-          <IconComponent className="h-6 w-6 text-primary" />
+          <DynamicLucideIcon name={icon} className="h-6 w-6 text-primary" />
         </div>
         <div>
           <h1 className="text-xl font-semibold text-foreground">
@@ -60,12 +59,12 @@ export function DataDetailHeader({
         ) : (
           <>
             <Button variant="secondary" onClick={onEdit}>
-              <Icons.Pencil className="h-4 w-4 mr-1" />
+              <Pencil className="h-4 w-4 mr-1" />
               Edit
             </Button>
             {onDelete && (
               <Button variant="destructive" onClick={onDelete} disabled={deleting}>
-                <Icons.Trash2 className="h-4 w-4 mr-1" />
+                <Trash2 className="h-4 w-4 mr-1" />
                 Delete
               </Button>
             )}

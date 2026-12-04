@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+/* Self-hosted variable Inter — eliminates two external DNS round-trips and the
+   render-blocking Google Fonts stylesheet. @fontsource-variable/inter is
+   already a declared dependency and ships with the full font set. */
+@import '@fontsource-variable/inter';
 
 @tailwind base;
 @tailwind components;

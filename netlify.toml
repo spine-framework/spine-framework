@@ -57,6 +57,17 @@
   to = "/index.html"
   status = 200
 
+# Fingerprinted Vite output (/assets/<name>-<contenthash>.<ext>): the
+# filename IS the cache key — a changed file gets a new URL — so assets
+# are safe to cache immutably for a year. Without this, Netlify's default
+# max-age=0 must-revalidate forces a conditional request per chunk on
+# every repeat visit. index.html keeps the default revalidation so new
+# deploys are picked up immediately.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/*"
   [headers.values]

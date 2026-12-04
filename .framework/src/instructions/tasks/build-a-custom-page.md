@@ -4,8 +4,8 @@ audience: developers, agents
 kind: task
 skills:
   - spine-new-app
-verified_against: ab73809
-verified_on: 2026-11-24
+verified_against: 187b598a
+verified_on: 2026-12-03
 source_files:
   - .framework/src/components/CustomAppLoader.tsx
   - .framework/src/components/AppWrapper.tsx

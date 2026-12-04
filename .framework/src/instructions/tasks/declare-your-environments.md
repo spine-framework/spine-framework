@@ -4,8 +4,8 @@ audience: developers, agents
 kind: task
 skills:
   - spine-ship
-verified_against: 59ac8b5
-verified_on: 2026-11-29
+verified_against: eb53ab4e
+verified_on: 2026-12-03
 source_files:
   - .framework/cli/lib/project-files.ts
   - .framework/templates/agent/AGENTS.md

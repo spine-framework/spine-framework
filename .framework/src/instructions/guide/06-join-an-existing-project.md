@@ -2,8 +2,8 @@
 title: Join an existing project
 audience: developers, agents
 kind: guide
-verified_against: 205333a
-verified_on: 2026-11-29
+verified_against: d3dd0efc
+verified_on: 2026-12-03
 source_files:
   - .framework/cli/commands/doctor.ts
   - .framework/cli/commands/migrate.ts

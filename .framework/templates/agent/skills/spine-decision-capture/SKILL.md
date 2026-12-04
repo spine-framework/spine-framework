@@ -1,8 +1,8 @@
 ---
 name: spine-decision-capture
 description: "Record a consequential engineering decision in custom/decisions/ — alternatives rejected, invariants discovered, workarounds added."
-verified_against: 4417ddb
-verified_on: 2026-11-29
+verified_against: 16caea8e
+verified_on: 2026-12-03
 allowed-tools:
   - read
   - write

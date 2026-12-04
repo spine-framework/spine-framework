@@ -17,7 +17,8 @@ import { Card, CardContent } from '../ui/card'
 import { Button } from '../ui/button'
 import { Skeleton } from '../ui/skeleton'
 import { Badge } from '../ui/badge'
-import * as Icons from 'lucide-react'
+import { ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react'
+import { DynamicLucideIcon } from './DynamicLucideIcon'
 
 
 
@@ -48,8 +49,6 @@ export function DataTable({
   emptyIcon 
 }: DataTableProps) {
   const navigate = useNavigate()
-  const EmptyIconComponent = (Icons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[emptyIcon] || Icons.Box
-  
   const handleSort = (key: string) => {
     if (sort.field === key) {
       onSort({ 
@@ -63,11 +62,11 @@ export function DataTable({
   
   const getSortIcon = (key: string) => {
     if (sort.field !== key) {
-      return <Icons.ArrowUpDown className="h-4 w-4 text-muted-foreground" />
+      return <ArrowUpDown className="h-4 w-4 text-muted-foreground" />
     }
     return sort.direction === 'asc' 
-      ? <Icons.ArrowUp className="h-4 w-4 text-primary" />
-      : <Icons.ArrowDown className="h-4 w-4 text-primary" />
+      ? <ArrowUp className="h-4 w-4 text-primary" />
+      : <ArrowDown className="h-4 w-4 text-primary" />
   }
   
   const renderCell = (column: EntityColumn, row: any) => {
@@ -132,7 +131,7 @@ export function DataTable({
     return (
       <Card>
         <CardContent className="p-8 text-center">
-          <EmptyIconComponent className="mx-auto h-12 w-12 text-muted-foreground" />
+          <DynamicLucideIcon name={emptyIcon} className="mx-auto h-12 w-12 text-muted-foreground" />
           <h3 className="mt-2 text-sm font-medium text-foreground">{emptyMessage}</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             Try adjusting your filters or create a new record

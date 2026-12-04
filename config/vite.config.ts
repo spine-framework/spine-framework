@@ -44,10 +44,21 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
+          // Always needed: React + router
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          // Always needed: Supabase client
           'vendor-supabase': ['@supabase/supabase-js'],
-          'vendor-ui': ['lucide-react', 'clsx', 'tailwind-merge', 'class-variance-authority'],
-          'vendor-markdown': ['marked'],
+          // Class/style utilities — tiny, always needed
+          'vendor-style': ['clsx', 'tailwind-merge', 'class-variance-authority'],
+          // NOT in manualChunks: lucide-react, marked, dompurify, tiptap, radix-ui.
+          // lucide-react must stay out of a named chunk — putting it in
+          // manualChunks pulls every dynamic icon module into an eager chunk
+          // (~990 KB). With no manualChunks entry, named imports land in the
+          // chunk that imports them (~1–2 KB each) and dynamic icon modules
+          // stay in their own lazy chunks, loaded on demand only.
+          // marked/dompurify/tiptap/radix-ui are only imported through lazy()
+          // boundaries — Rollup splits them automatically and does not
+          // modulepreload them on page load.
         },
       },
     },

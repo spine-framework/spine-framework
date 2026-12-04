@@ -2,8 +2,8 @@
 title: Errors and Response Envelopes
 audience: developers, agents
 kind: reference
-verified_against: 3ff4b85
-verified_on: 2026-11-16
+verified_against: 187b598a
+verified_on: 2026-12-03
 source_files:
   - .framework/functions/_shared/middleware.ts
   - .framework/functions/_shared/principal.ts

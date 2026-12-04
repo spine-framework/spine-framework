@@ -5,16 +5,18 @@ import remarkGfm from 'remark-gfm'
 import { Button } from '../ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet'
 
+// Lazy glob (eager: false): each .md compiles to its own async chunk.
+// An eager glob inlined the entire instruction book (~800 KB of markdown)
+// into this chunk — fetched by every page that renders the trigger.
 const instructionModules = import.meta.glob('../../instructions/**/*.md', {
   query: '?raw',
   import: 'default',
-  eager: true,
-}) as Record<string, string>
+}) as Record<string, () => Promise<string>>
 
-const instructionDocs: Record<string, string> = {}
-for (const [path, content] of Object.entries(instructionModules)) {
+const instructionLoaders: Record<string, () => Promise<string>> = {}
+for (const [path, load] of Object.entries(instructionModules)) {
   const key = path.replace(/^.*instructions\//, '').replace(/\.md$/, '')
-  if (key) instructionDocs[key] = content
+  if (key) instructionLoaders[key] = load
 }
 
 const PAGE_TITLES: Record<string, string> = {
@@ -56,8 +58,18 @@ export interface PageInstructionsProps {
 }
 
 export function PageInstructions({ pageKey, title }: PageInstructionsProps) {
-  const markdown = instructionDocs[pageKey]
-  if (!markdown) return null
+  const loadDoc = instructionLoaders[pageKey]
+  const [markdown, setMarkdown] = React.useState<string | null>(null)
+
+  // Prefetch this page's doc on mount so it is ready by the time the
+  // user opens the sheet — only the one relevant chunk is ever fetched.
+  React.useEffect(() => {
+    let alive = true
+    if (loadDoc) loadDoc().then((doc) => { if (alive) setMarkdown(doc) })
+    return () => { alive = false }
+  }, [loadDoc])
+
+  if (!loadDoc) return null
 
   return (
     <Sheet>
@@ -76,7 +88,11 @@ export function PageInstructions({ pageKey, title }: PageInstructionsProps) {
         </SheetHeader>
         <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
           <div className="prose prose-sm prose-slate max-w-none">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{cleanMarkdown(markdown)}</ReactMarkdown>
+            {markdown === null ? (
+              <div className="animate-pulse bg-slate-100 rounded h-32" />
+            ) : (
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{cleanMarkdown(markdown)}</ReactMarkdown>
+            )}
           </div>
         </div>
       </SheetContent>

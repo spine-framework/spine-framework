@@ -2,8 +2,8 @@
 title: The Spine domain model
 audience: developers, agents
 kind: guide
-verified_against: 4417ddb
-verified_on: 2026-11-29
+verified_against: 187b598a
+verified_on: 2026-12-03
 source_files:
   - .framework/migrations/001_core_schema.sql
   - .framework/migrations/003_core_system_data.sql

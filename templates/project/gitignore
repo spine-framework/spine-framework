@@ -55,3 +55,11 @@ docs-manifest.json
 
 # Local stray copy of the app asset (source of truth: custom/apps/answer-once/public/) — untracked twice already
 public/spine-logo-lockup.svg
+
+# Internal-only editorial / planning artifacts — never commit
+docs/articles/blog/
+docs/plans/build-prompts/
+docs/plans/editorial-roadmap-agentic-journeys.md
+docs/plans/engineering-journal*
+docs/plans/information-trust-journey-articles.md
+docs/plans/skills-journey-articles.md

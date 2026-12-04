@@ -1,8 +1,8 @@
 ---
 title: "Why `people` exists"
 kind: narrative
-verified_against: eb49fb4
-verified_on: 2026-11-24
+verified_against: 2a384c65
+verified_on: 2026-12-03
 extends: .framework/src/instructions/people.md
 source_files:
   - .framework/migrations/001_core_schema.sql

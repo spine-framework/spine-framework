@@ -1,8 +1,8 @@
 ---
 name: spine-test
 description: "Run and write tests in a Spine project — vitest suites, typecheck, integrity verify, and where test files belong."
-verified_against: eb49fb4
-verified_on: 2026-11-24
+verified_against: 16caea8e
+verified_on: 2026-12-03
 allowed-tools:
   - read
   - write

@@ -2,8 +2,8 @@
 title: Apps
 audience: both
 kind: entity
-verified_against: ab73809
-verified_on: 2026-11-24
+verified_against: 187b598a
+verified_on: 2026-12-03
 source_files:
   - .framework/functions/apps.ts
   - .framework/src/pages/admin/AppsPage.tsx

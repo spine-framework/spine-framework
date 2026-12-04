@@ -2,8 +2,8 @@
 title: Design Schema Reference
 audience: developers, agents
 kind: reference
-verified_against: 5f7c326
-verified_on: 2026-11-24
+verified_against: 187b598a
+verified_on: 2026-12-03
 source_files:
   - .framework/src/types/types.ts
   - .framework/functions/_shared/schema-utils.ts

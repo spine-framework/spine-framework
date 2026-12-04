@@ -2,8 +2,8 @@
 title: Serve public content
 audience: developers, agents
 kind: task
-verified_against: f0b7b0b
-verified_on: 2026-11-24
+verified_against: 187b598a
+verified_on: 2026-12-03
 source_files:
   - config/vite.config.ts
   - .framework/src/App.tsx

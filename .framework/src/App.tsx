@@ -15,15 +15,19 @@ import { PendingApprovalPage } from './pages/auth/PendingApprovalPage'
 import { NoAppPage } from './pages/NoAppPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { SetupPage } from './pages/SetupPage'
-import { AppWrapper } from './components/AppWrapper'
 import { AppsRegistryProvider, useAppsRegistry } from './contexts/AppContext'
 import { AnalyticsTracker } from './components/AnalyticsTracker'
-import { CustomAppLoader } from './components/CustomAppLoader'
-import { GenericAppShell } from './components/app-shell/GenericAppShell'
-import { APIPage } from './pages/spine-framework/APIPage'
-import { CLIPage } from './pages/spine-framework/CLIPage'
 
 const AdminApp = lazy(() => import('./apps/admin/index'))
+// Lazy: only needed post-auth or for public custom apps — not on the login path.
+const AppWrapper = lazy(() => import('./components/AppWrapper').then(m => ({ default: m.AppWrapper })))
+const CustomAppLoader = lazy(() => import('./components/CustomAppLoader').then(m => ({ default: m.CustomAppLoader })))
+const GenericAppShell = lazy(() => import('./components/app-shell/GenericAppShell').then(m => ({ default: m.GenericAppShell })))
+// Lazy: framework-internal pages only reachable by authenticated users.
+// Their static import chain pulls Layout → AppShell → sidebar.tsx → Radix
+// primitives into the main bundle for every visitor including /login.
+const APIPage = lazy(() => import('./pages/spine-framework/APIPage').then(m => ({ default: m.APIPage })))
+const CLIPage = lazy(() => import('./pages/spine-framework/CLIPage').then(m => ({ default: m.CLIPage })))
 
 function App() {
   const { user, isLoading } = useAuth()
@@ -74,17 +78,12 @@ function App() {
 function PublicRouter() {
   const { routableApps: apps, loading } = useAppsRegistry()
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <div className="text-center">
-          <LoadingSpinner className="w-8 h-8 mx-auto mb-4" />
-        </div>
-      </div>
-    )
-  }
-
-  const publicApps = [...apps]
+  // Do NOT block on loading here. Auth routes (/login, /register, etc.) must
+  // render immediately — the user must never wait for a Netlify cold start
+  // before seeing the login form. Public custom-app routes mount once loading
+  // completes; unknown routes fall through to the /login catch-all in the
+  // meantime, which is the correct unauthenticated behaviour.
+  const publicApps = loading ? [] : [...apps]
     .filter(app => app.is_public === true && app.renderer === 'custom' && !app.route_prefix?.startsWith('/spine-framework'))
     .sort((a, b) => {
       if (a.route_prefix === '/') return 1

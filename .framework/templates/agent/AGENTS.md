@@ -1,8 +1,8 @@
 ---
 title: "Spine Framework — agent rules (template)"
 kind: index
-verified_against: 85b2802
-verified_on: 2026-11-25
+verified_against: 225b7f8e
+verified_on: 2026-12-03
 source_files:
   - .framework/src/instructions/internal/docs-contract.md
 ---

@@ -3,7 +3,7 @@
 
 import { EntityStat } from '../../types/types'
 import { Card, CardContent } from '../ui/card'
-import * as Icons from 'lucide-react'
+import { DynamicLucideIcon } from './DynamicLucideIcon'
 
 
 interface DataStatsProps {
@@ -50,7 +50,6 @@ export function DataStats({ stats, data, loading }: DataStatsProps) {
   return (
     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {stats.map((stat, index) => {
-        const IconComponent = (Icons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[stat.icon] || Icons.Box
         const value = loading ? '-' : calculateStat(stat)
         
         return (
@@ -58,7 +57,7 @@ export function DataStats({ stats, data, loading }: DataStatsProps) {
             <CardContent className="p-5">
               <div className="flex items-center">
                 <div className={`flex-shrink-0 rounded-md p-3 ${colorMap[stat.color] || colorMap.gray}`}>
-                  <IconComponent className="h-6 w-6" />
+                  <DynamicLucideIcon name={stat.icon} className="h-6 w-6" />
                 </div>
                 <div className="ml-5 w-0 flex-1">
                   <p className="text-sm font-medium text-muted-foreground truncate">

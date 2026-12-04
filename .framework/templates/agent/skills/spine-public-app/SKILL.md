@@ -8,8 +8,8 @@ allowed-tools:
   - exec
   - grep
   - find_file_by_name
-verified_against: f0b7b0b
-verified_on: 2026-11-24
+verified_against: 187b598a
+verified_on: 2026-12-03
 depends_on:
   files:
     - .framework/src/instructions/tasks/serve-public-content.md

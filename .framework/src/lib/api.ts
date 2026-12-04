@@ -108,6 +108,20 @@ function buildTraceParent(): string {
 }
 
 
+let _invalidateQueries: (() => void) | null = null
+
+/**
+ * Called once by the app entry (main.tsx) with the shared QueryClient's
+ * invalidator. Any successful non-GET apiFetch then marks every cached
+ * query stale — writes can never leave mounted views serving stale reads
+ * (decision 0041).
+ */
+export function registerApiInvalidator(invalidate: () => void): void {
+  _invalidateQueries = invalidate
+}
+
+const READ_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
+
 export async function apiFetch(path: string, options: RequestInit = {}): Promise<Response> {
   const authHeaders = await getAuthHeaders()
   const optionHeaders = normalizeHeaders(options.headers)
@@ -164,6 +178,12 @@ export async function apiFetch(path: string, options: RequestInit = {}): Promise
     if (!isAuthPath) {
       _onUnauthorizedCallback()
     }
+  }
+
+  // Write succeeded → every cached read is suspect. Blunt by design: a
+  // support tool must never show an agent stale records after a mutation.
+  if (response.ok && _invalidateQueries && !READ_METHODS.has((options.method ?? 'GET').toUpperCase())) {
+    _invalidateQueries()
   }
 
   return response
