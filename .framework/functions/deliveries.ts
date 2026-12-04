@@ -17,9 +17,12 @@ export const list = createHandler(async (ctx, _body) => {
     throw new Error('Account context required')
   }
 
+  // Slim select — payload/response_body are full JSONB blobs; returning them
+  // in list responses exceeded Netlify's ~6MB function payload cap (502/413).
+  // `get` still returns the complete row for detail views.
   let query = ctx.db
     .from('webhook_deliveries')
-    .select('*')
+    .select('id,account_id,app_id,direction,integration_id,api_key_id,handler_name,action_slug,external_id,record_id,status,attempt_count,max_attempts,next_attempt_at,last_error,response_status,duration_ms,created_at,updated_at')
     .eq('account_id', ctx.accountId)
     .order('created_at', { ascending: false })
 

@@ -1,0 +1,5 @@
+
+# Local env / OS files — never mirror secrets
+.framework/.xenv
+.framework/.xenv.test
+.DS_Store

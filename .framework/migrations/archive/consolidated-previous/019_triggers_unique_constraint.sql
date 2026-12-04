@@ -1,0 +1,37 @@
+
+-- CIL[BEGIN stable_id="~/.framework/migrations/archive/consolidated-previous/019_triggers_unique_constraint.sql:module_header:module_header" type="module_header" identity="module_header" parent="none"]
+-- CIL[DOC-MACRO purpose="File header marker for the triggers unique constraint migration"]
+-- CIL[DOC-RESPONSIBILITY responsibility="Marks the start of the migration file; contains no executable code"]
+-- CIL[DOC-CONTEXT module="migrations" layer="database" related_files="[\".framework/migrations/015_simplify_apps_table.sql\",\"custom/apps/cortex/pages/operations/OperationsDashboard.tsx\",\".framework/src/components/ui/table-primitives.tsx\",\".framework/functions/_shared/principal.ts\",\"\\\"]"]
+-- CIL[DOC-CONTRACT inputs="none" outputs="none" errors="none" side_effects="none"]
+-- CIL[DOC-MICRO logic_summary="Empty module header chunk; provides a boundary marker for the migration file" notable_decisions="[]"]
+-- CIL[DOC-CONFIDENCE pass="second" score="0.97" flags="none"]
+-- CIL[DOC-STABILITY stability="stable"]
+-- CIL[DOC-AUDIENCE audience="installer"]
+-- CIL[DOC-VECTOR type="context" content="Layer: database. Direct callers: 0. Direct calls: 0. Related files: .framework/migrations/015_simplify_apps_table.sql, custom/apps/cortex/pages/operations/OperationsDashboard.tsx, .framework/src/components/ui/table-primitives.tsx, .framework/functions/_shared/principal.ts, \."]
+-- CIL[DOC-VECTOR type="blast_radius" content="Direct callers: 0. Total affected: 0."]
+-- CIL[DOC-VECTOR type="configuration" content="No configuration dependencies."]
+-- CIL[DOC-VECTOR type="constraint" content="No test paths identified."]
+-- CIL[DOC-VECTOR type="implementation_pattern" content="" status="pending_human_input"]
+-- CIL[DOC-VECTOR type="user_journey" content="" status="pending_human_input"]
+
+-- CIL[END stable_id="~/.framework/migrations/archive/consolidated-previous/019_triggers_unique_constraint.sql:module_header:module_header"]
+-- CIL[BEGIN stable_id="~/.framework/migrations/archive/consolidated-previous/019_triggers_unique_constraint.sql:idx_triggers_app_id_name:index" type="index" identity="idx_triggers_app_id_name" parent="none"]
+-- CIL[DOC-MACRO purpose="Create unique index on triggers(app_id, name) excluding NULL app_id rows"]
+-- CIL[DOC-RESPONSIBILITY responsibility="Enforce uniqueness of trigger names per app while allowing duplicate global trigger names"]
+-- CIL[DOC-CONTEXT module="migrations" layer="database" related_files="[\".framework/src/components/ui/dialog.tsx\",\".framework/src/components/ui/table-primitives.tsx\",\"custom/apps/portal/pages/ContentPage.tsx\",\".framework/functions/_shared/principal.ts\",\".framework/migrations/015_simplify_apps_table.sql\",\"\\\"]"]
+-- CIL[DOC-CONTRACT inputs="none" outputs="partial_unique_index_idx_triggers_app_id_name" errors="duplicate_app_id_name_rows" side_effects="schema_alter"]
+-- CIL[DOC-MICRO logic_summary="Creates a partial unique index on public.triggers keyed by app_id and name, excluding NULL app_id rows to avoid conflicts between global triggers" notable_decisions="[]"]
+-- CIL[DOC-CONFIDENCE pass="second" score="0.97" flags="none"]
+-- CIL[DOC-STABILITY stability="stable"]
+-- CIL[DOC-VECTOR type="context" content="Layer: database. Direct callers: 0. Direct calls: 0. Related files: .framework/src/components/ui/dialog.tsx, .framework/src/components/ui/table-primitives.tsx, custom/apps/portal/pages/ContentPage.tsx, .framework/functions/_shared/principal.ts, .framework/migrations/015_simplify_apps_table.sql, \."]
+-- CIL[DOC-VECTOR type="blast_radius" content="Direct callers: 0. Total affected: 0."]
+-- CIL[DOC-VECTOR type="configuration" content="No configuration dependencies."]
+-- CIL[DOC-VECTOR type="constraint" content="No test paths identified."]
+-- CIL[DOC-VECTOR type="implementation_pattern" content="" status="pending_human_input"]
+-- CIL[DOC-VECTOR type="user_journey" content="" status="pending_human_input"]
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_triggers_app_id_name
+  ON public.triggers(app_id, name)
+  WHERE app_id IS NOT NULL;
+-- CIL[END stable_id="~/.framework/migrations/archive/consolidated-previous/019_triggers_unique_constraint.sql:idx_triggers_app_id_name:index"]

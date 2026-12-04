@@ -1,0 +1,14 @@
+{
+  "$schema": "./.framework/schemas/spine.config.schema.json",
+  "branding": {
+    "app_name": "Spine",
+    "title": "Spine Framework",
+    "logo_url": "/spine-logo.svg",
+    "favicon_url": "/spine-logo.svg"
+  },
+  "registration": {
+    "allow_url_override": true,
+    "default_app_by_role": {},
+    "apps": {}
+  }
+}

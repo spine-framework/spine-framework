@@ -167,7 +167,7 @@ export function PipelinesPage() {
 
   const { data: executions } = useApi<PipelineExecution[]>(
     async ({ signal }: { signal?: AbortSignal }) => {
-      const response = await apiFetch('/api/pipeline-executions?action=list&limit=500', { signal })
+      const response = await apiFetch('/api/pipeline-executions?action=list&limit=50', { signal })
       if (!response.ok) return []
       const result = await response.json()
       return result.data || result || []
@@ -431,7 +431,7 @@ export function PipelinesPage() {
                   <div className="flex items-center space-x-2">
                     {getTriggerIcon(pipeline.trigger_type)}
                     <Badge variant={getTriggerBadgeColor(pipeline.trigger_type) as any}>
-                      {pipeline.trigger_type.replace('_', ' ')}
+                      {pipeline.trigger_type?.replace('_', ' ') ?? '—'}
                     </Badge>
                   </div>
                 </td>

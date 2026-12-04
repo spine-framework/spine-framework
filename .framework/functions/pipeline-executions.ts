@@ -21,9 +21,12 @@ export const list = createHandler(async (ctx, body) => {
     throw new Error('Account context required')
   }
 
+  // Slim select — input_data/output_data/result/trigger_data/metadata are
+  // JSONB blobs; `select('*')` list responses exceeded Netlify's ~6MB payload
+  // cap (502/413). `get` returns the complete row for detail views.
   let query = db
     .from('pipeline_executions')
-    .select('*')
+    .select('id,pipeline_id,account_id,app_id,status,created_at,started_at,completed_at,duration_ms,error_message,created_by,updated_at')
     .order('created_at', { ascending: false })
   query = ifAccountScope(query, accountIds)
 
@@ -191,7 +194,7 @@ export const getRunning = createHandler(async (ctx, body) => {
 
   let query = db
     .from('pipeline_executions')
-    .select('*')
+    .select('id,pipeline_id,account_id,app_id,status,created_at,started_at,completed_at,duration_ms,error_message,created_by,updated_at')
     .eq('status', 'running')
     .order('started_at', { ascending: false })
   query = ifAccountScope(query, accountIds)
